@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ScholarshipApplication {
+  id              String   @id @default(uuid())
+  name            String
+  email           String
+  phone           String
+  semester        Int
+  gpa             Decimal  @db.Decimal(3, 2)
+  scholarshipType String
+  documentPath    String?  // nullable in case file upload fails or is optional
+  status          String   @default("Belum Diverifikasi")
+  createdAt       DateTime @default(now())
+}
